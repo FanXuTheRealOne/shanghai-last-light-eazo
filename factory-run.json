@@ -1,0 +1,131 @@
+{
+  "schema_version": "1.0",
+  "plugin_version": "0.1.10",
+  "status": "in_progress",
+  "stage": "scaffolded",
+  "stage_history": [
+    {
+      "stage": "preflight",
+      "status": "in_progress",
+      "entered_at": "2026-07-19T16:45:55Z"
+    },
+    {
+      "stage": "idea",
+      "status": "in_progress",
+      "entered_at": "2026-07-19T16:51:54Z"
+    },
+    {
+      "stage": "design",
+      "status": "in_progress",
+      "entered_at": "2026-07-19T16:51:54Z"
+    },
+    {
+      "stage": "scaffolded",
+      "status": "in_progress",
+      "entered_at": "2026-07-19T16:53:03Z"
+    }
+  ],
+  "started_at": "2026-07-19T16:45:55Z",
+  "updated_at": "2026-07-19T16:54:17Z",
+  "starter": {
+    "source": "https://github.com/EazoAI/eazo-creator-nextjs-template.git",
+    "branch": "main",
+    "commit": "7660651751de3c6ac4ede5a0bcca323d5366056f"
+  },
+  "artifacts": {
+    "product_spec": {
+      "artifact_type": "json",
+      "path": "product-spec.json",
+      "source_reference": ".eazo-factory-runs/shanghai-last-light/product-spec.json",
+      "status": "ready",
+      "updated_at": "2026-07-19T16:54:37Z"
+    },
+    "ui_reference": {
+      "artifact_type": "image",
+      "path": "design/ui-reference.png",
+      "source_reference": ".eazo-factory-runs/shanghai-last-light/design/ui-reference.png",
+      "status": "ready",
+      "updated_at": "2026-07-19T16:54:37Z"
+    },
+    "design_tokens": {
+      "artifact_type": "json",
+      "path": "design/design-tokens.json",
+      "source_reference": ".eazo-factory-runs/shanghai-last-light/design/design-tokens.json",
+      "status": "ready",
+      "updated_at": "2026-07-19T16:54:37Z"
+    },
+    "interaction_map": {
+      "artifact_type": "json",
+      "path": "design/interaction-map.json",
+      "source_reference": ".eazo-factory-runs/shanghai-last-light/design/interaction-map.json",
+      "status": "ready",
+      "updated_at": "2026-07-19T16:54:37Z"
+    },
+    "asset_library": {
+      "artifact_type": "json",
+      "path": "design/asset-library.json",
+      "source_reference": ".eazo-factory-runs/shanghai-last-light/design/asset-library.json",
+      "status": "ready",
+      "updated_at": "2026-07-19T16:54:37Z"
+    },
+    "image_prompt": {
+      "artifact_type": "markdown",
+      "path": "design/image-prompt.md",
+      "source_reference": ".eazo-factory-runs/shanghai-last-light/design/image-prompt.md",
+      "status": "ready",
+      "updated_at": "2026-07-19T16:54:37Z"
+    },
+    "source_capture_report": {
+      "artifact_type": "json",
+      "path": "design/source-captures/capture-report.json",
+      "source_reference": ".eazo-factory-runs/shanghai-last-light/design/source-captures/capture-report.json",
+      "status": "ready",
+      "updated_at": "2026-07-19T16:54:37Z"
+    },
+    "source_capture_desktop": {
+      "artifact_type": "image",
+      "path": "design/source-captures/desktop-default.png",
+      "source_reference": ".eazo-factory-runs/shanghai-last-light/design/source-captures/desktop-default.png",
+      "status": "ready",
+      "updated_at": "2026-07-19T16:54:37Z"
+    },
+    "source_capture_mobile": {
+      "artifact_type": "image",
+      "path": "design/source-captures/mobile-default.png",
+      "source_reference": ".eazo-factory-runs/shanghai-last-light/design/source-captures/mobile-default.png",
+      "status": "ready",
+      "updated_at": "2026-07-19T16:54:37Z"
+    },
+    "design_spec": {
+      "artifact_type": "markdown",
+      "path": "docs/eazo-design-spec.md",
+      "source_reference": ".eazo-factory-runs/shanghai-last-light/docs/eazo-design-spec.md",
+      "status": "ready",
+      "updated_at": "2026-07-19T16:54:37Z"
+    },
+    "production_prompt": {
+      "artifact_type": "markdown",
+      "path": "docs/eazo-production-prompt.md",
+      "source_reference": ".eazo-factory-runs/shanghai-last-light/docs/eazo-production-prompt.md",
+      "status": "ready",
+      "updated_at": "2026-07-19T16:54:37Z"
+    },
+    "migration_design": {
+      "artifact_type": "markdown",
+      "path": "docs/superpowers/specs/2026-07-20-shanghai-last-light-eazo-migration-design.md",
+      "source_reference": ".eazo-factory-runs/shanghai-last-light/docs/superpowers/specs/2026-07-20-shanghai-last-light-eazo-migration-design.md",
+      "status": "ready",
+      "updated_at": "2026-07-19T16:54:37Z"
+    },
+    "implementation_plan": {
+      "artifact_type": "markdown",
+      "path": "docs/superpowers/plans/2026-07-20-shanghai-last-light-eazo.md",
+      "source_reference": ".eazo-factory-runs/shanghai-last-light/docs/superpowers/plans/2026-07-20-shanghai-last-light-eazo.md",
+      "status": "ready",
+      "updated_at": "2026-07-19T16:54:37Z"
+    }
+  },
+  "verification": [],
+  "review_cycles": 0,
+  "preview_url": null
+}

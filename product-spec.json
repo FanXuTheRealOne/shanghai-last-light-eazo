@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "name": "上海·余晖",
+  "slug": "shanghai-last-light",
+  "app_kind": "experiential",
+  "summary": "A first-person voxel exploration game set in apocalyptic Shanghai at an endless dusk.",
+  "target_user": "Desktop and mobile players who enjoy atmospheric exploration and environmental storytelling.",
+  "core_problem": "Preserve the complete existing game inside the Eazo Creator runtime without gameplay or visual drift.",
+  "primary_loop": [
+    "Enter the silent zone",
+    "Explore both banks of the Huangpu River",
+    "Select and use tools while meeting survivors and activating relays",
+    "Collect and read seven clues",
+    "Reach the Afterglow Protocol ending or restart"
+  ],
+  "features": [
+    {"id":"world-exploration","name":"First-person Shanghai exploration","acceptance":["The canonical spawn, 70-degree camera, movement, jump, river crossing, world bounds, pointer lock and touch look/move behavior match the source game"]},
+    {"id":"narrative-clues","name":"Seven-clue narrative","acceptance":["All seven clues can be collected once, reread, and the seventh closed clue starts the ending"]},
+    {"id":"inventory-tools","name":"Nine-slot tool hotbar","acceptance":["Keyboard, wheel, mouse, touch and button selection preserve all existing tool and inventory consequences"]},
+    {"id":"survivors-relays","name":"Survivors and emergency relays","acceptance":["NPC dialogue routing and three duplicate-safe relay activations behave exactly as in the source game"]},
+    {"id":"mobile-controls","name":"Mobile play controls","acceptance":["Move, look, jump, interact and use controls remain playable without dynamic-island or home-indicator overlap"]},
+    {"id":"ending-recovery","name":"Ending, continue and restart","acceptance":["The red-sun ending, continued exploration and complete state reset remain available"]},
+    {"id":"language-switching","name":"English / Chinese switch","acceptance":["A user can switch Eazo and game interface copy between English and Chinese without resetting gameplay"]},
+    {"id":"ambient-bgm","name":"Procedural ambient soundscape","acceptance":["Entering the world from the mapped start control begins the existing procedural ambience after a real user gesture"]},
+    {"id":"eazo-branding","name":"Eazo platform branding","acceptance":["Made with Eazo is visibly integrated as a non-interactive pixel plaque without covering game controls"]}
+  ],
+  "screens": [
+    {"id":"game","purpose":"Play the complete Shanghai Last Light experience","states":["intro","playing","reading","dialogue","map","ending","error"]}
+  ],
+  "capabilities": {"auth":false,"database":false,"ai":false,"memory":false,"notifications":false,"mcp":false},
+  "locales": ["en-US", "zh-CN"],
+  "copy_direction": {"en-US":"Restrained emergency-broadcast English","zh-CN":"克制、纪实、末日广播式中文"},
+  "audio": {"bgm_required":true,"mood":"Procedural wind, low city hum, sparse metal impacts and a distant siren","user_control":"Starts only when the user activates Enter the Silent Zone"},
+  "exclusions": ["Combat", "Enemy AI", "Building system", "External models or textures", "Marketing landing page", "Gameplay rewrites", "Decorative buttons"]
+}

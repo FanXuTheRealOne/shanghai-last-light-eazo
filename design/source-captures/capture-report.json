@@ -1,0 +1,18 @@
+{
+  "url": "http://127.0.0.1:4174",
+  "createdAt": "2026-07-19T16:51:23.313Z",
+  "captures": [
+    {
+      "profile": "desktop",
+      "state": "default",
+      "path": "/Users/xufan/Desktop/Eazo_work/eazo-apps/.eazo-factory-runs/shanghai-last-light/design/source-captures/desktop-default.png"
+    },
+    {
+      "profile": "mobile",
+      "state": "default",
+      "path": "/Users/xufan/Desktop/Eazo_work/eazo-apps/.eazo-factory-runs/shanghai-last-light/design/source-captures/mobile-default.png"
+    }
+  ],
+  "errors": [],
+  "warnings": []
+}

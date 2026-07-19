@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0",
+  "style_lock": "Preserve the existing Shanghai Last Light crisp 16x16 voxel survival UI and world; Eazo additions use the same hard-edged pixel grammar.",
+  "assets": [
+    {"id":"source-world","type":"background","name":"Procedural voxel Shanghai","mapped_control_id":null,"implementation_hint":"Copy source scene builder and all runtime constants without value drift"},
+    {"id":"intro-enter","type":"component","name":"Enter the Silent Zone action","mapped_control_id":"game-enter-world","implementation_hint":"Keep existing primary-action structure and handler"},
+    {"id":"language-toggle","type":"component","name":"Bilingual toggle","mapped_control_id":"global-language-toggle","implementation_hint":"Small square pixel control inside the safe top/right area"},
+    {"id":"hotbar-slot","type":"component","name":"Nine-slot hotbar control","mapped_control_id":"game-hotbar-select","implementation_hint":"Keep all nine existing slots and selected style"},
+    {"id":"touch-controls","type":"component","name":"Move look jump interact and use controls","mapped_control_id":"game-touch-move","implementation_hint":"Keep current radii and gestures; shift only by safe-area variables"},
+    {"id":"eazo-plaque","type":"motif","name":"Made with Eazo pixel plaque","mapped_control_id":null,"implementation_hint":"Static uppercase micro-label; never button-like"},
+    {"id":"parchment-modal","type":"surface","name":"Clue parchment","mapped_control_id":null,"implementation_hint":"Keep existing gradients, contrast and focus behavior"}
+  ]
+}

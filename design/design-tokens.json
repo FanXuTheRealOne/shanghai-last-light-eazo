@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.0",
+  "art_direction": "quiet-editorial",
+  "palette": {"canvas":"#120D16","surface":"rgba(10,8,12,0.82)","ink":"#FFF0C4","accent":"#E57638","accent_secondary":"#2B4F58"},
+  "typography": {"display_family":"Geist Mono","body_family":"Geist Mono","scale":{"display":"clamp(64px,8.7vw,131px)/0.92","h1":"clamp(54px,8vw,122px)/0.96","h2":"30px/1.08","body":"16px/1.8","caption":"10px/1.45"}},
+  "spacing": {"xs":4,"sm":8,"md":16,"lg":24,"xl":48},
+  "radii": {"sm":0,"md":0,"lg":0},
+  "shadows": {"soft":"5px 5px 0 rgba(0,0,0,.45)","focus":"0 0 0 3px #FFF0C4"},
+  "illustration": {"style":"Original crisp 16x16 procedural voxel world","density":"Rich world, restrained HUD","subjects":["Shanghai skyline","Ash","Square dusk sun","Pixel survival HUD"]},
+  "reference_board": {"layout":"One captured mobile source-game frame plus compact specimens of language toggle, Eazo plaque, hotbar and touch controls","component_specimens":["Enter button","Language toggle","Hotbar slot","Touch action","Modal close"],"decorative_parts":["Made with Eazo pixel plaque","Ash texture","Parchment clue frame"]},
+  "motion": {"pace":"Snappy stepped UI with continuous low-frequency world ambience","signature":"Seventh clue drives the sun from dusk orange to blood red","durations_ms":{"micro":80,"standard":180,"emphasis":460},"easing":"steps(4, end)"},
+  "audio": {"bgm":true,"mood":"Procedural wind, low city hum, sparse metal impacts and distant siren","interaction":"Starts only from game-enter-world"},
+  "components": {"button":{"shape":"Square voxel frame","padding":"12px 18px","emphasis":"Four-pixel outline, inset bevel and hard shadow"},"card":{"surface":"Opaque pixel frame or coarse parchment","border":"3px solid currentColor"}}
+}
