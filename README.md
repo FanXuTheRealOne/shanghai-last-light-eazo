@@ -1,48 +1,40 @@
-A minimal Next.js starter for building apps inside the [Eazo](https://eazo.ai) platform. Includes a working example of the Eazo session token flow: the app requests the encrypted user token from the host via `postMessage`, sends it to a Next.js API route, decrypts it server-side with `@eazo/node-sdk`, and returns the user profile.
+# 上海·余晖 · Shanghai Last Light
 
-## Getting Started
+一款运行在 Eazo Creator 官方 Next.js 模板中的第一人称体素上海探索游戏。玩家在停滞的末日黄昏里穿行黄浦江两岸，收集 7 条线索、与幸存者交谈、启动无线电中继，并触发“余晖协议”结局。
 
-Install dependencies with Bun:
+## 技术构成
 
-```bash
-bun install
-```
+- Next.js 16 + React 19 + Bun
+- Three.js 0.185，完全程序化体素场景，无外部模型或贴图依赖
+- Eazo SDK Provider、设备语言同步和用户会话同步
+- 键鼠、指针锁、触控双摇杆、九格快捷栏和程序化环境音
+- 中英文界面与移动端安全区适配
 
-If dependency installation stalls on this machine during `sharp` setup, use:
-
-```bash
-SHARP_IGNORE_GLOBAL_LIBVIPS=1 bun install
-```
-
-Then start the development server:
+## 本地运行
 
 ```bash
+bun install --frozen-lockfile
+cp .env.example .env.local
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+本地预览至少需要设置 `EAZO_APP_ID`；Eazo Creator 导入项目后会注入真实应用 ID。不要提交 `.env`、`.env.local` 或 Eazo 私钥。
 
-## Environment Variables
-
-Copy `.env.example` to `.env` and fill in your private key:
+## 验证
 
 ```bash
-cp .env.example .env
+bun run test
+bun run lint
+bun run build
 ```
 
-| Variable | Description |
-|---|---|
-| `EAZO_PRIVATE_KEY` | Your Eazo developer private key (hex, 64 chars). Used server-side to decrypt the user session token. |
+测试覆盖世界数据、体素地标、相机与渲染参数、移动碰撞、触控、快捷栏、NPC、中继站、线索结局、Eazo 控件映射、品牌和安全区。
 
-You can generate a keypair in the Eazo developer settings. Never expose the private key to the browser.
+## 导入 Eazo Creator
 
-## Learn More
+1. 在 [creator.eazo.ai](https://creator.eazo.ai/) 创建或导入应用。
+2. 选择本 GitHub 仓库和 `main` 分支。
+3. 按 `.env.example` 配置 Eazo 应用 ID、私钥与平台数据库变量。
+4. 构建命令使用 `bun run build`，运行命令使用 `bun start`。
 
-- [Eazo Documentation](https://docs.eazo.ai)
-- [Next.js Documentation](https://nextjs.org/docs)
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+产品交互契约见 `design/interaction-map.json`，Eazo 生成与验证状态见 `factory-run.json` 和 `review/verification.json`。
