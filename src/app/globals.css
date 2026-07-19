@@ -57,7 +57,7 @@ body {
   position: absolute;
   top: var(--safe-top);
   right: var(--safe-right);
-  z-index: 20;
+  z-index: 30;
   display: flex;
   align-items: center;
   gap: 7px;
