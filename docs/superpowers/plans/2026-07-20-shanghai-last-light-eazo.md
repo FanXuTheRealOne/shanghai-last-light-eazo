@@ -28,7 +28,7 @@
 - [ ] Scaffold `shanghai-last-light` from the official template and read `AGENTS.md`, `package.json`, `.env.example`, `src/app/layout.tsx` completely.
 - [ ] Copy the approved artifacts and record the official starter commit in `factory-run.json`.
 - [ ] Append an AGENTS contract that forbids controls outside the interaction map and requires verifier/review gates.
-- [ ] Commit only after all later migration tests pass.
+- [ ] Create a local task checkpoint after task-scope verification; do not publish or declare complete until all later migration tests pass.
 
 ### Task 2: RED migration tests
 
