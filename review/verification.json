@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "status": "pass",
+  "source_control_inventory": [
+    {
+      "owner": "eazo_sdk",
+      "id": "error-retry",
+      "file": "src/components/errors/error-fallback-page.tsx"
+    },
+    {
+      "owner": "eazo_sdk",
+      "id": "error-home",
+      "file": "src/components/errors/error-fallback-page.tsx"
+    },
+    {
+      "owner": "eazo_sdk",
+      "id": "not-found-home",
+      "file": "src/components/errors/not-found-page.tsx"
+    },
+    {
+      "owner": "product",
+      "id": "game-hotbar-select",
+      "file": "src/components/game/shanghai-game.jsx"
+    },
+    {
+      "owner": "product",
+      "id": "game-enter-world",
+      "file": "src/components/game/shanghai-game.jsx"
+    },
+    {
+      "owner": "product",
+      "id": "game-clue-close",
+      "file": "src/components/game/shanghai-game.jsx"
+    },
+    {
+      "owner": "product",
+      "id": "game-map-close",
+      "file": "src/components/game/shanghai-game.jsx"
+    },
+    {
+      "owner": "product",
+      "id": "game-dialogue-close",
+      "file": "src/components/game/shanghai-game.jsx"
+    },
+    {
+      "owner": "product",
+      "id": "game-ending-continue",
+      "file": "src/components/game/shanghai-game.jsx"
+    },
+    {
+      "owner": "product",
+      "id": "game-ending-restart",
+      "file": "src/components/game/shanghai-game.jsx"
+    },
+    {
+      "owner": "product",
+      "id": "game-touch-move",
+      "file": "src/components/game/shanghai-game.jsx"
+    },
+    {
+      "owner": "product",
+      "id": "game-touch-look",
+      "file": "src/components/game/shanghai-game.jsx"
+    },
+    {
+      "owner": "product",
+      "id": "game-touch-jump",
+      "file": "src/components/game/shanghai-game.jsx"
+    },
+    {
+      "owner": "product",
+      "id": "game-touch-interact",
+      "file": "src/components/game/shanghai-game.jsx"
+    },
+    {
+      "owner": "product",
+      "id": "game-touch-use",
+      "file": "src/components/game/shanghai-game.jsx"
+    },
+    {
+      "owner": "product",
+      "id": "global-language-toggle",
+      "file": "src/components/game/shanghai-game.jsx"
+    },
+    {
+      "owner": "product",
+      "id": "game-canvas-control",
+      "file": "src/components/game/shanghai-game.jsx"
+    },
+    {
+      "owner": "eazo_sdk",
+      "id": "error-language-select",
+      "file": "src/components/i18n/language-switcher.tsx"
+    }
+  ],
+  "commands": [
+    {
+      "name": "lint",
+      "command": "bun run lint",
+      "exit_code": 0,
+      "log": "review/lint.log"
+    },
+    {
+      "name": "build",
+      "command": "bun run build",
+      "exit_code": 0,
+      "log": "review/build.log"
+    }
+  ],
+  "findings": []
+}

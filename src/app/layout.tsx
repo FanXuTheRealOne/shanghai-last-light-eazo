@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
-import { Geist } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import { EazoProvider } from "@eazo/sdk/react";
 import { cn } from "@/utils/utils";
 import { Toaster } from "@/components/ui/sonner";
@@ -10,6 +10,10 @@ import { LocaleSyncEffect } from "@/components/i18n/locale-sync-effect";
 import { getServerLocale } from "@/lib/i18n/server-preference";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-geist-mono",
+});
 
 const SITE_URL = process.env.VERCEL_URL
   ? `https://${process.env.VERCEL_URL}`
@@ -17,11 +21,13 @@ const SITE_URL = process.env.VERCEL_URL
 
 // The platform stamps the real product title/description into .env at scaffold
 // time (NEXT_PUBLIC_APP_TITLE / NEXT_PUBLIC_APP_DESCRIPTION). These drive the
-// app's <title> / meta description. Fall back to a generic default when unset
-// (e.g. local dev before any scaffold values are written).
-const SITE_TITLE = process.env.NEXT_PUBLIC_APP_TITLE?.trim() || "Eazo App";
+// app's <title> / meta description. Fall back to the product copy when unset
+// (for example, during local development before scaffold values are written).
+const SITE_TITLE =
+  process.env.NEXT_PUBLIC_APP_TITLE?.trim() || "上海·余晖｜末日像素上海";
 const SITE_DESCRIPTION =
-  process.env.NEXT_PUBLIC_APP_DESCRIPTION?.trim() || "An app build by eazo.ai";
+  process.env.NEXT_PUBLIC_APP_DESCRIPTION?.trim() ||
+  "在末日黄昏中探索一座沉寂的像素上海，寻找七条报纸、广播与地铁线索。";
 
 export const metadata: Metadata = {
   ...(SITE_URL ? { metadataBase: new URL(SITE_URL) } : {}),
@@ -36,7 +42,7 @@ export const metadata: Metadata = {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
     url: "/",
-    locale: "en_US",
+    locale: "zh_CN",
   },
   twitter: {
     card: "summary_large_image",
@@ -49,6 +55,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  themeColor: "#120d16",
 };
 
 export default async function RootLayout({
@@ -62,7 +69,12 @@ export default async function RootLayout({
     <html
       lang={locale}
       suppressHydrationWarning
-      className={cn("h-full antialiased", "font-sans", geist.variable)}
+      className={cn(
+        "h-full antialiased",
+        "font-sans",
+        geist.variable,
+        geistMono.variable,
+      )}
     >
       <body className="min-h-full flex flex-col">
         <I18nProvider>

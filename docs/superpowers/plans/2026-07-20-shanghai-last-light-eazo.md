@@ -37,14 +37,14 @@
 **Interfaces:** Tests read target files and import pure game modules.
 
 - [ ] Write assertions for official Eazo layout, `EazoProvider`, bilingual locale files, branding, every literal control ID and `--safe-top: max(56px, env(safe-area-inset-top, 0px))`.
-- [ ] Copy current rule/scene/runtime tests with target paths changed from `app/game` to `src/features/game` and component paths.
+- [ ] Copy current rule/scene/runtime tests with target paths changed from `app/game` to `src/components/game`.
 - [ ] Run `bun test tests` and verify failures are caused by missing migrated source and controls.
 
 ### Task 3: GREEN game migration
 
-**Files:** Create `src/features/game/{game-data,game-state,gameplay-rules,runtime-rules}.mjs`, `scene-builders.js`, `src/components/game/shanghai-game.jsx`; modify `src/components/home/home-page.tsx` and `src/app/globals.css`.
+**Files:** Create `src/components/game/{game-data,game-state,gameplay-rules,runtime-rules}.mjs`, `scene-builders.js`, `shanghai-game.jsx`; modify `src/components/home/home-page.tsx` and `src/app/globals.css`.
 
-**Interfaces:** `ShanghaiGame` imports all rules/builders from `@/features/game`; HomePage renders only `ShanghaiGame`.
+**Interfaces:** `ShanghaiGame` imports the colocated rules/builders without changing the source runtime dependency graph; HomePage renders only `ShanghaiGame`.
 
 - [ ] Add the pure modules and scene builder byte-for-byte from the current source working tree except import paths.
 - [ ] Add the client game component with existing handlers/constants unchanged.

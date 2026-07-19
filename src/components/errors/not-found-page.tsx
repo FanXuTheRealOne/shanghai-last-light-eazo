@@ -30,6 +30,7 @@ export function NotFoundPage() {
         </p>
 
         <Link
+          data-eazo-sdk-control="not-found-home"
           href="/"
           className={cn(
             buttonVariants({ size: "lg" }),

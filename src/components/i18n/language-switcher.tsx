@@ -2,7 +2,7 @@
 
 /** Reference locale control — restyle or fork for your app's header/settings UI. Keep changeLocale() wiring. */
 
-import { useEffect, useState } from "react";
+import { useCallback, useSyncExternalStore } from "react";
 import { Languages } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {
@@ -14,37 +14,25 @@ import {
   type LocalePreference,
 } from "@/i18n";
 
+const getServerPreference = (): LocalePreference => "system";
+
 export function LanguageSwitcher() {
   const { t, i18n } = useTranslation();
-  const [preference, setPreference] = useState<LocalePreference>("system");
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-    setPreference(getLocalePreference());
-  }, []);
-
-  useEffect(() => {
-    if (!mounted) return;
-    const sync = () => setPreference(getLocalePreference());
-    i18n.on("languageChanged", sync);
-    window.addEventListener("eazo-locale-preference-changed", sync);
-    window.addEventListener("storage", sync);
+  const subscribe = useCallback((onStoreChange: () => void) => {
+    i18n.on("languageChanged", onStoreChange);
+    window.addEventListener("eazo-locale-preference-changed", onStoreChange);
+    window.addEventListener("storage", onStoreChange);
     return () => {
-      i18n.off("languageChanged", sync);
-      window.removeEventListener("eazo-locale-preference-changed", sync);
-      window.removeEventListener("storage", sync);
+      i18n.off("languageChanged", onStoreChange);
+      window.removeEventListener("eazo-locale-preference-changed", onStoreChange);
+      window.removeEventListener("storage", onStoreChange);
     };
-  }, [i18n, mounted]);
-
-  if (!mounted) {
-    return (
-      <div
-        className="flex h-8 w-[100px] items-center gap-1.5 rounded-full border border-border bg-background px-2 shadow-sm"
-        aria-hidden
-      />
-    );
-  }
+  }, [i18n]);
+  const preference = useSyncExternalStore(
+    subscribe,
+    getLocalePreference,
+    getServerPreference,
+  );
 
   const activeLocale =
     normalizeLocale(i18n.resolvedLanguage || i18n.language) ?? "en-US";
@@ -67,6 +55,7 @@ export function LanguageSwitcher() {
         {t("language.label")}
       </label>
       <select
+        data-eazo-sdk-control="error-language-select"
         id="app-locale"
         value={preference}
         onChange={(e) => void handleChange(e.target.value)}

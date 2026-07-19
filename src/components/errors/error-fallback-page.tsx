@@ -53,11 +53,17 @@ export function ErrorFallbackPage({ error, reset }: ErrorFallbackPageProps) {
         ) : null}
 
         <div className="mt-8 flex w-full flex-col gap-2 sm:flex-row sm:justify-center">
-          <Button size="lg" className="gap-2" onClick={() => reset()}>
+          <Button
+            data-eazo-sdk-control="error-retry"
+            size="lg"
+            className="gap-2"
+            onClick={() => reset()}
+          >
             <RotateCcw className="size-4" />
             {t("errors.generic.tryAgain")}
           </Button>
           <Link
+            data-eazo-sdk-control="error-home"
             href="/"
             className={cn(buttonVariants({ variant: "outline", size: "lg" }), "gap-2")}
           >
