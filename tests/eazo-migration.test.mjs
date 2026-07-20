@@ -78,6 +78,50 @@ test("Eazo branding and live language switching do not replace game state", asyn
   assert.doesNotMatch(game, /window\.location\.reload|location\.replace/);
 });
 
+test("Chinese is the product default and English covers every narrative datum", async () => {
+  const [i18nSource, preferenceSource, serverPreferenceSource, game] = await Promise.all([
+    source("src/i18n/index.ts"),
+    source("src/lib/i18n/preference.ts"),
+    source("src/lib/i18n/server-preference.ts"),
+    source("src/components/game/shanghai-game.jsx"),
+  ]);
+  assert.match(i18nSource, /lng:\s*["']zh-CN["']/);
+  assert.match(i18nSource, /fallbackLng:\s*["']zh-CN["']/);
+  assert.match(preferenceSource, /if \(!raw\) return ["']zh-CN["']/);
+  assert.match(serverPreferenceSource, /return ["']zh-CN["']/);
+  assert.match(game, /localizeClue/);
+  assert.match(game, /localizeNpc/);
+  assert.match(game, /localizeNotice/);
+  assert.match(game, /aria-label=\{isEnglish/);
+
+  const [{ CLUES, LANDMARKS, NPCS, SIGNAL_RELAYS }, localization] =
+    await Promise.all([
+      import("../src/components/game/game-data.mjs"),
+      import("../src/components/game/game-localization.mjs"),
+    ]);
+  const hasHan = (value) => /\p{Script=Han}/u.test(JSON.stringify(value));
+
+  for (const clue of CLUES) {
+    assert.equal(hasHan(localization.localizeClue(clue, true)), false, clue.id);
+  }
+  for (const landmark of LANDMARKS) {
+    assert.equal(hasHan(localization.localizeLandmark(landmark, true)), false, landmark.id);
+  }
+  for (const relay of SIGNAL_RELAYS) {
+    assert.equal(hasHan(localization.localizeRelay(relay, true)), false, relay.id);
+  }
+  for (const npc of NPCS) {
+    for (const line of npc.dialogue) {
+      const localized = localization.localizeNpc({ ...npc, line }, true);
+      assert.equal(hasHan({
+        label: localized.label,
+        role: localized.role,
+        line: localized.line,
+      }), false, `${npc.id}: ${line}`);
+    }
+  }
+});
+
 test("full-screen viewport honors dynamic-island and home-indicator safe areas", async () => {
   const css = await source("src/app/globals.css");
   assert.match(css, /max\(56px, env\(safe-area-inset-top, 0px\)\)/);

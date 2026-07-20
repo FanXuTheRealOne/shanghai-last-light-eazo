@@ -30,6 +30,13 @@ import {
   selectHotbarByKey,
 } from "./gameplay-rules.mjs";
 import { getControlCapabilities } from "./runtime-rules.mjs";
+import {
+  localizeClue,
+  localizeLandmark,
+  localizeNotice,
+  localizeNpc,
+  localizeRelay,
+} from "./game-localization.mjs";
 import { animateShanghaiWorld, createShanghaiWorld } from "./scene-builders.js";
 
 const EYE_HEIGHT = PLAYER_START.position[1];
@@ -492,26 +499,30 @@ function Hud({
   const selectedCopy = isEnglish
     ? HOTBAR_ENGLISH_COPY[selectedItem.id]
     : selectedItem;
+  const nearbyCopy = localizeClue(nearby, isEnglish);
+  const nearbyRelayCopy = localizeRelay(nearbyRelay, isEnglish);
+  const nearbyNpcCopy = localizeNpc(nearbyNpc, isEnglish);
+  const compassClue = localizeClue(compassTarget?.target, isEnglish);
   let prompt = isEnglish
     ? "Enter the silent zone to begin exploring."
     : "选择进入寂静区，开始探索。";
   if (phase === "playing") {
     if (nearby) {
       prompt = isEnglish
-        ? `A ${nearby.kind} clue is nearby. Press E to read it.`
+        ? `A ${nearbyCopy.kind} clue is nearby. Press E to read it.`
         : `附近发现${nearby.kind}，按 E 读取线索。`;
     }
     else if (nearbyRelay) {
       prompt = selectedItem.id === "radio"
         ? (isEnglish
-          ? `${nearbyRelay.label} is aligned. Press E to activate the relay.`
+          ? `${nearbyRelayCopy.label} is aligned. Press E to activate the relay.`
           : `已对准${nearbyRelay.label}，按 E 启动中继站。`)
         : (isEnglish
-          ? `${nearbyRelay.label} found. Switch to slot 2, the shortwave radio.`
+          ? `${nearbyRelayCopy.label} found. Switch to slot 2, the shortwave radio.`
           : `发现${nearbyRelay.label}，切到 2 号短波收音机。`);
     } else if (nearbyNpc) {
       prompt = isEnglish
-        ? `${nearbyNpc.label} is wandering nearby. Press E to talk.`
+        ? `${nearbyNpcCopy.label} is wandering nearby. Press E to talk.`
         : `${nearbyNpc.label}正在附近游走，按 E 交谈。`;
     } else {
       prompt = isEnglish
@@ -550,9 +561,9 @@ function Hud({
         {isEnglish ? "RELAYS" : "中继"} {activatedRelays.length} / {SIGNAL_RELAYS.length}
       </div>
       {selectedItem.id === "compass" && compassTarget && (
-        <div className="compass-readout" aria-label={isEnglish ? `Nearest clue ${compassTarget.target.title}` : `最近线索 ${compassTarget.target.title}`}>
+        <div className="compass-readout" aria-label={isEnglish ? `Nearest clue ${compassClue.title}` : `最近线索 ${compassTarget.target.title}`}>
           <span className="compass-arrow" aria-hidden="true">{compassTarget.arrow}</span>
-          <span>{compassTarget.target.title}</span>
+          <span>{compassClue.title}</span>
           <strong>{Math.round(compassTarget.distance)}m</strong>
         </div>
       )}
@@ -665,6 +676,7 @@ function ClueReader({ clue, onClose, isEnglish }) {
   const initialFocusRef = useRef(null);
   const paperRef = useRef(null);
   const dialogRef = useModalFocus(initialFocusRef, paperRef);
+  const localizedClue = localizeClue(clue, isEnglish);
 
   return (
     <section
@@ -677,14 +689,14 @@ function ClueReader({ clue, onClose, isEnglish }) {
       tabIndex={-1}
     >
       <div ref={paperRef} className="clue-paper">
-        <p className="clue-kind">线索 · {clue.kind}</p>
-        <p className="clue-kicker">{clue.kicker}</p>
+        <p className="clue-kind">{isEnglish ? "CLUE" : "线索"} · {localizedClue.kind}</p>
+        <p className="clue-kicker">{localizedClue.kicker}</p>
         <h2 ref={initialFocusRef} id="clue-reader-title" tabIndex={-1}>
-          {clue.title}
+          {localizedClue.title}
         </h2>
-        <time className="clue-date">{clue.date}</time>
+        <time className="clue-date">{localizedClue.date}</time>
         <p id="clue-reader-body" className="clue-body">
-          {clue.body}
+          {localizedClue.body}
         </p>
         <button
           data-control-id="game-clue-close"
@@ -729,17 +741,17 @@ function WorldMapOverlay({ playerPosition, collected, activatedRelays, onClose, 
             <span
               className="world-map-marker marker-landmark"
               style={mapMarkerStyle(landmark.position)}
-              title={landmark.label}
+              title={localizeLandmark(landmark, isEnglish).label}
               key={landmark.id}
             >
-              {landmark.label}
+              {localizeLandmark(landmark, isEnglish).label}
             </span>
           ))}
           {CLUES.filter(({ id }) => !collected.includes(id)).map((clue) => (
             <span
               className="world-map-marker marker-clue"
               style={mapMarkerStyle(clue.position)}
-              title={clue.title}
+              title={localizeClue(clue, isEnglish).title}
               key={clue.id}
             >
               ?
@@ -749,7 +761,7 @@ function WorldMapOverlay({ playerPosition, collected, activatedRelays, onClose, 
             <span
               className={`world-map-marker marker-relay${activatedRelays.includes(relay.id) ? " is-active" : ""}`}
               style={mapMarkerStyle(relay.position)}
-              title={relay.label}
+              title={localizeRelay(relay, isEnglish).label}
               key={relay.id}
             >
               R
@@ -779,6 +791,7 @@ function WorldMapOverlay({ playerPosition, collected, activatedRelays, onClose, 
 function NpcDialogue({ dialogue, onClose, isEnglish }) {
   const initialFocusRef = useRef(null);
   const dialogRef = useModalFocus(initialFocusRef);
+  const localizedDialogue = localizeNpc(dialogue, isEnglish);
   return (
     <section
       ref={dialogRef}
@@ -789,9 +802,9 @@ function NpcDialogue({ dialogue, onClose, isEnglish }) {
       aria-describedby="npc-dialogue-copy"
       tabIndex={-1}
     >
-      <p className="eyebrow">{isEnglish ? "SURVIVOR" : "幸存者"} · {dialogue.role}</p>
-      <h2 id="npc-dialogue-name" className="npc-dialogue-name">{dialogue.label}</h2>
-      <p id="npc-dialogue-copy" className="npc-dialogue-copy">“{dialogue.line}”</p>
+      <p className="eyebrow">{isEnglish ? "SURVIVOR" : "幸存者"} · {localizedDialogue.role}</p>
+      <h2 id="npc-dialogue-name" className="npc-dialogue-name">{localizedDialogue.label}</h2>
+      <p id="npc-dialogue-copy" className="npc-dialogue-copy">“{localizedDialogue.line}”</p>
       <button data-control-id="game-dialogue-close" ref={initialFocusRef} className="secondary-action" type="button" onClick={onClose}>
         {isEnglish ? "END CONVERSATION" : "结束交谈"}
       </button>
@@ -968,30 +981,30 @@ function TouchControls({
       aria-hidden={modalActive}
       inert={modalActive}
     >
-      <div
+      <button
         data-control-id="game-touch-move"
         ref={moveZoneRef}
         className="touch-zone touch-move-zone"
-        role="button"
-        tabIndex={enabled ? 0 : -1}
+        type="button"
+        disabled={!enabled}
         onClick={() => moveZoneRef.current?.focus()}
         aria-label={isEnglish ? "Left movement touch zone" : "左侧移动触控区"}
       >
         <span className="touch-stick-base" aria-hidden="true">
           <span className="touch-stick-knob" />
         </span>
-      </div>
-      <div
+      </button>
+      <button
         data-control-id="game-touch-look"
         ref={lookZoneRef}
         className="touch-zone touch-look-zone"
-        role="button"
-        tabIndex={enabled ? 0 : -1}
+        type="button"
+        disabled={!enabled}
         onClick={() => lookZoneRef.current?.focus()}
         aria-label={isEnglish ? "Right look touch zone" : "右侧观察触控区"}
       >
         <span className="touch-look-label" aria-hidden="true">{isEnglish ? "DRAG TO LOOK" : "拖动观察"}</span>
-      </div>
+      </button>
       <button
         data-control-id="game-touch-jump"
         className="touch-jump"
@@ -1080,7 +1093,7 @@ export default function ShanghaiGame() {
     y: PLAYER_START.position[1],
     z: PLAYER_START.position[2],
   });
-  const [itemNotice, setItemNotice] = useState("");
+  const [itemNotice, setItemNotice] = useState(null);
 
   const toggleLanguage = useCallback(() => {
     void changeLocale(isEnglish ? "zh-CN" : "en-US");
@@ -1091,8 +1104,8 @@ export default function ShanghaiGame() {
     setPhase(nextPhase);
   }, []);
 
-  const showNotice = useCallback((message, seconds = 3) => {
-    setItemNotice(message);
+  const showLocalizedNotice = useCallback((key, values, seconds = 3) => {
+    setItemNotice({ key, values });
     noticeUntilRef.current = elapsedRef.current + seconds;
   }, []);
 
@@ -1104,14 +1117,20 @@ export default function ShanghaiGame() {
 
   const toggleTorch = useCallback(() => {
     if (!torchEnabledRef.current && batteryLevelRef.current <= 0) {
-      showNotice("电量耗尽。使用备用电池后才能点亮火把。");
+      showLocalizedNotice("batteryEmpty", {
+        zh: "电量耗尽。使用备用电池后才能点亮火把。",
+      });
       return;
     }
     torchEnabledRef.current = !torchEnabledRef.current;
     if (torchLightRef.current) torchLightRef.current.visible = torchEnabledRef.current;
     setTorchEnabled(torchEnabledRef.current);
-    showNotice(torchEnabledRef.current ? "红石火把亮起，灰烬中出现了脚印。" : "火把熄灭，城市重新沉入暗处。");
-  }, [showNotice]);
+    showLocalizedNotice(torchEnabledRef.current ? "torchOn" : "torchOff", {
+      zh: torchEnabledRef.current
+        ? "红石火把亮起，灰烬中出现了脚印。"
+        : "火把熄灭，城市重新沉入暗处。",
+    });
+  }, [showLocalizedNotice]);
 
   const activateSelectedItem = useCallback(() => {
     if (phaseRef.current !== "playing") return;
@@ -1124,7 +1143,9 @@ export default function ShanghaiGame() {
       const latestId = collectedRef.current.at(-1);
       const clue = CLUES.find(({ id }) => id === latestId);
       if (!clue) {
-        showNotice("线索册还是空的。先在街道和塔下寻找报纸。");
+        showLocalizedNotice("cluebookEmpty", {
+          zh: "线索册还是空的。先在街道和塔下寻找报纸。",
+        });
         return;
       }
       setActiveClue(clue);
@@ -1136,7 +1157,9 @@ export default function ShanghaiGame() {
 
     if (selectedItem.id === "radio") {
       if (batteryLevelRef.current < 8) {
-        showNotice("收音机只有沙沙声：电量不足。");
+        showLocalizedNotice("radioLow", {
+          zh: "收音机只有沙沙声：电量不足。",
+        });
         return;
       }
       batteryLevelRef.current -= 8;
@@ -1144,7 +1167,9 @@ export default function ShanghaiGame() {
       setBatteryLevel(batteryLevelRef.current);
       scanUntilRef.current = elapsedRef.current + 6;
       world?.setClueScan(true);
-      showNotice("短波扫描中：橙色脉冲标出了附近的线索与中继站。", 6);
+      showLocalizedNotice("radioScan", {
+        zh: "短波扫描中：橙色脉冲标出了附近的线索与中继站。",
+      }, 6);
       return;
     }
 
@@ -1154,7 +1179,11 @@ export default function ShanghaiGame() {
     }
 
     if (selectedItem.id === "compass") {
-      showNotice(compassTargetRef.current ? `指针正在追踪：${compassTargetRef.current.target.title}` : "指南针安静了：所有线索都已找到。");
+      const target = compassTargetRef.current?.target;
+      showLocalizedNotice(target ? "compassTarget" : "compassComplete", {
+        zh: target ? `指针正在追踪：${target.title}` : "指南针安静了：所有线索都已找到。",
+        target: localizeClue(target, true)?.title,
+      });
       return;
     }
 
@@ -1170,7 +1199,10 @@ export default function ShanghaiGame() {
     if (["flare", "ration", "battery"].includes(selectedItem.id)) {
       const count = inventoryCountsRef.current[selectedItem.id] ?? 0;
       if (count <= 0) {
-        showNotice(`${selectedItem.label}已经用完。`);
+        showLocalizedNotice("itemEmpty", {
+          zh: `${selectedItem.label}已经用完。`,
+          item: HOTBAR_ENGLISH_COPY[selectedItem.id].label,
+        });
         return;
       }
       const nextCounts = { ...inventoryCountsRef.current, [selectedItem.id]: count - 1 };
@@ -1178,20 +1210,26 @@ export default function ShanghaiGame() {
       setInventoryCounts(nextCounts);
       if (selectedItem.id === "flare") {
         if (camera) world?.callNpcsTo(camera.position, 14);
-        showNotice("signal flare / 信号弹升空：附近幸存者正向你靠拢。", 5);
+        showLocalizedNotice("flare", {
+          zh: "signal flare / 信号弹升空：附近幸存者正向你靠拢。",
+        }, 5);
       } else if (selectedItem.id === "ration") {
-        showNotice("吃下应急口粮。奔跑造成的疲惫暂时消失了。");
+        showLocalizedNotice("ration", {
+          zh: "吃下应急口粮。奔跑造成的疲惫暂时消失了。",
+        });
       } else {
         batteryLevelRef.current = Math.min(100, batteryLevelRef.current + 40);
         batteryDisplayRef.current = Math.round(batteryLevelRef.current);
         setBatteryLevel(batteryLevelRef.current);
-        showNotice("备用电池接入，火把与短波收音机恢复供电。");
+        showLocalizedNotice("battery", {
+          zh: "备用电池接入，火把与短波收音机恢复供电。",
+        });
       }
       return;
     }
 
-    showNotice("这个槽位是空的。");
-  }, [setGamePhase, showNotice, toggleTorch]);
+    showLocalizedNotice("emptySlot", { zh: "这个槽位是空的。" });
+  }, [setGamePhase, showLocalizedNotice, toggleTorch]);
 
   const jump = useCallback(() => {
     if (phaseRef.current !== "playing" || verticalOffsetRef.current > 0.001) return;
@@ -1225,16 +1263,23 @@ export default function ShanghaiGame() {
     if (nearbyRelayRef.current) {
       const relay = nearbyRelayRef.current;
       if (HOTBAR_SLOTS[selectedSlotRef.current].id !== "radio") {
-        showNotice("中继站需要短波握手：切换到 2 号收音机再按 E。");
+        showLocalizedNotice("relayNeedsRadio", {
+          zh: "中继站需要短波握手：切换到 2 号收音机再按 E。",
+        });
         return;
       }
       if (batteryLevelRef.current < 5) {
-        showNotice("收音机电量不足，无法完成中继握手。");
+        showLocalizedNotice("relayLow", {
+          zh: "收音机电量不足，无法完成中继握手。",
+        });
         return;
       }
       const nextActivated = activateRelay(activatedRelaysRef.current, relay.id);
       if (nextActivated === activatedRelaysRef.current) {
-        showNotice(`${relay.label}已经在线。`);
+        showLocalizedNotice("relayOnline", {
+          zh: `${relay.label}已经在线。`,
+          relay: localizeRelay(relay, true).label,
+        });
         return;
       }
       activatedRelaysRef.current = nextActivated;
@@ -1243,12 +1288,17 @@ export default function ShanghaiGame() {
       batteryDisplayRef.current = Math.round(batteryLevelRef.current);
       setBatteryLevel(batteryLevelRef.current);
       worldRef.current?.setRelayActive(relay.id, true);
-      showNotice(
-        hasActivatedAllRelays(nextActivated, SIGNAL_RELAYS.length)
+      const allRelaysActive = hasActivatedAllRelays(
+        nextActivated,
+        SIGNAL_RELAYS.length,
+      );
+      showLocalizedNotice(allRelaysActive ? "relaysComplete" : "relayActivated", {
+        zh: allRelaysActive
           ? "三座中继站已联机：上海中心正在重复一段未知坐标。"
           : `${relay.label}已启动 · ${relay.frequency}`,
-        5,
-      );
+        relay: localizeRelay(relay, true).label,
+        frequency: relay.frequency,
+      }, 5);
       return;
     }
 
@@ -1262,7 +1312,7 @@ export default function ShanghaiGame() {
       resetInput(inputRef.current);
       if (document.pointerLockElement) document.exitPointerLock();
     }
-  }, [setGamePhase, showNotice]);
+  }, [setGamePhase, showLocalizedNotice]);
 
   const enterWorld = useCallback(() => {
     startAmbientRef.current();
@@ -1330,7 +1380,7 @@ export default function ShanghaiGame() {
     setInventoryCounts(inventoryCountsRef.current);
     setCompassTarget(null);
     setMapOpen(false);
-    setItemNotice("");
+    setItemNotice(null);
     resetInput(inputRef.current);
     verticalVelocityRef.current = 0;
     verticalOffsetRef.current = 0;
@@ -1474,12 +1524,6 @@ export default function ShanghaiGame() {
       );
     }
 
-    function onCanvasClick() {
-      if (phaseRef.current !== "playing") return;
-      startAmbient();
-      requestPointerLock(canvas);
-    }
-
     function onPointerLockChange() {
       if (document.pointerLockElement !== canvas) clearKeyboardInput();
     }
@@ -1588,7 +1632,7 @@ export default function ShanghaiGame() {
       }
       if (noticeUntilRef.current > 0 && elapsedRef.current >= noticeUntilRef.current) {
         noticeUntilRef.current = 0;
-        setItemNotice("");
+        setItemNotice(null);
       }
 
       if (torchEnabledRef.current && delta > 0) {
@@ -1602,7 +1646,9 @@ export default function ShanghaiGame() {
           torchEnabledRef.current = false;
           torch.visible = false;
           setTorchEnabled(false);
-          showNotice("火把闪了两下，备用电量已经耗尽。");
+          showLocalizedNotice("torchDepleted", {
+            zh: "火把闪了两下，备用电量已经耗尽。",
+          });
         }
       }
 
@@ -1671,7 +1717,6 @@ export default function ShanghaiGame() {
     document.addEventListener("mousemove", onMouseMove);
     document.addEventListener("keydown", onKeyDown);
     document.addEventListener("keyup", onKeyUp);
-    canvas.addEventListener("click", onCanvasClick);
     canvas.addEventListener("contextmenu", onContextMenu);
     canvas.addEventListener("wheel", onWheel, { passive: false });
 
@@ -1689,7 +1734,6 @@ export default function ShanghaiGame() {
       document.removeEventListener("mousemove", onMouseMove);
       document.removeEventListener("keydown", onKeyDown);
       document.removeEventListener("keyup", onKeyUp);
-      canvas.removeEventListener("click", onCanvasClick);
       canvas.removeEventListener("contextmenu", onContextMenu);
       canvas.removeEventListener("wheel", onWheel);
       if (document.pointerLockElement === canvas) document.exitPointerLock();
@@ -1706,7 +1750,7 @@ export default function ShanghaiGame() {
       renderer.dispose();
       renderer.forceContextLoss();
     };
-  }, [activateSelectedItem, interact, setSelectedItem, showNotice]);
+  }, [activateSelectedItem, interact, setSelectedItem, showLocalizedNotice]);
 
   const modalActive = phase !== "playing";
 
@@ -1730,9 +1774,19 @@ export default function ShanghaiGame() {
         className="game-canvas"
         role="button"
         onClick={() => {
-          if (phase === "playing") requestPointerLock(canvasRef.current);
+          if (phase !== "playing") return;
+          startAmbientRef.current();
+          requestPointerLock(canvasRef.current);
         }}
-        aria-label="末日黄昏中的像素上海第一人称探索场景"
+        onKeyDown={(event) => {
+          if (phase !== "playing" || !["Enter", " "].includes(event.key)) return;
+          event.preventDefault();
+          startAmbientRef.current();
+          requestPointerLock(canvasRef.current);
+        }}
+        aria-label={isEnglish
+          ? "First-person voxel exploration of Shanghai at the end of dusk"
+          : "末日黄昏中的像素上海第一人称探索场景"}
         aria-describedby="game-live-prompt"
         aria-hidden={modalActive}
         inert={modalActive}
@@ -1753,7 +1807,9 @@ export default function ShanghaiGame() {
         compassTarget={compassTarget}
         batteryLevel={batteryLevel}
         inventoryCounts={inventoryCounts}
-        itemNotice={itemNotice}
+        itemNotice={itemNotice
+          ? localizeNotice(itemNotice.key, itemNotice.values, isEnglish)
+          : ""}
         torchEnabled={torchEnabled}
         isEnglish={isEnglish}
       />

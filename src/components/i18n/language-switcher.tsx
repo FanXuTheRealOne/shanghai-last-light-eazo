@@ -14,7 +14,7 @@ import {
   type LocalePreference,
 } from "@/i18n";
 
-const getServerPreference = (): LocalePreference => "system";
+const getServerPreference = (): LocalePreference => "zh-CN";
 
 export function LanguageSwitcher() {
   const { t, i18n } = useTranslation();
@@ -35,7 +35,7 @@ export function LanguageSwitcher() {
   );
 
   const activeLocale =
-    normalizeLocale(i18n.resolvedLanguage || i18n.language) ?? "en-US";
+    normalizeLocale(i18n.resolvedLanguage || i18n.language) ?? "zh-CN";
   const resolvedLabel =
     supportedLocales.find((l) => l.code === activeLocale)?.nativeLabel ?? activeLocale;
 

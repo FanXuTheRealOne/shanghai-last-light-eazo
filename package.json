@@ -2,6 +2,7 @@
   "name": "shanghai-last-light",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "packageManager": "bun@1.3.9",
   "scripts": {
     "dev": "next dev",

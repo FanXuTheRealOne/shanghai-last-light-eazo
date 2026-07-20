@@ -739,10 +739,10 @@ button,
   align-items: flex-start;
   justify-content: center;
   padding:
-    calc(52px + env(safe-area-inset-top))
-    max(8vw, calc(24px + env(safe-area-inset-right)))
-    calc(70px + env(safe-area-inset-bottom))
-    max(8vw, calc(24px + env(safe-area-inset-left)));
+    max(52px, var(--safe-top))
+    max(8vw, 24px, var(--safe-right))
+    max(70px, var(--safe-bottom))
+    max(8vw, 24px, var(--safe-left));
   background:
     repeating-linear-gradient(0deg, transparent 0 4px, rgb(233 119 55 / 0.025) 4px 8px),
     linear-gradient(90deg, rgb(13 9 14 / 0.96) 0 42%, rgb(13 9 14 / 0.6) 72%, rgb(13 9 14 / 0.28));
@@ -868,10 +868,10 @@ button,
   display: grid;
   place-items: center;
   padding:
-    calc(22px + env(safe-area-inset-top))
-    calc(20px + env(safe-area-inset-right))
-    calc(22px + env(safe-area-inset-bottom))
-    calc(20px + env(safe-area-inset-left));
+    max(22px, var(--safe-top))
+    max(20px, var(--safe-right))
+    max(22px, var(--safe-bottom))
+    max(20px, var(--safe-left));
   background:
     repeating-linear-gradient(0deg, transparent 0 5px, rgb(229 118 56 / 0.025) 5px 10px),
     rgb(13 9 14 / 0.91);
@@ -1022,10 +1022,10 @@ button,
   display: grid;
   place-items: center;
   padding:
-    calc(24px + env(safe-area-inset-top))
-    calc(20px + env(safe-area-inset-right))
-    calc(24px + env(safe-area-inset-bottom))
-    calc(20px + env(safe-area-inset-left));
+    max(24px, var(--safe-top))
+    max(20px, var(--safe-right))
+    max(24px, var(--safe-bottom))
+    max(20px, var(--safe-left));
   background: rgb(10 8 12 / 0.92);
   outline: 0;
 }
@@ -1120,10 +1120,10 @@ button,
   align-items: flex-start;
   justify-content: flex-end;
   padding:
-    calc(40px + env(safe-area-inset-top))
-    max(9vw, calc(22px + env(safe-area-inset-right)))
-    calc(10vh + env(safe-area-inset-bottom))
-    max(9vw, calc(22px + env(safe-area-inset-left)));
+    max(40px, var(--safe-top))
+    max(9vw, 22px, var(--safe-right))
+    max(10vh, var(--safe-bottom))
+    max(9vw, 22px, var(--safe-left));
   background: linear-gradient(180deg, transparent 0 32%, rgb(10 8 12 / 0.92) 72%);
   outline: 0;
 }
@@ -1156,10 +1156,10 @@ button,
   align-items: flex-start;
   justify-content: flex-end;
   padding:
-    calc(70px + env(safe-area-inset-top))
-    max(8vw, calc(24px + env(safe-area-inset-right)))
-    calc(9vh + env(safe-area-inset-bottom))
-    max(8vw, calc(24px + env(safe-area-inset-left)));
+    max(70px, var(--safe-top))
+    max(8vw, 24px, var(--safe-right))
+    max(9vh, var(--safe-bottom))
+    max(8vw, 24px, var(--safe-left));
   background:
     repeating-linear-gradient(0deg, transparent 0 5px, rgb(229 118 56 / 0.03) 5px 10px),
     linear-gradient(180deg, rgb(14 9 14 / 0.42), rgb(14 9 14 / 0.95) 70%);
@@ -1394,10 +1394,10 @@ button,
   .intro-overlay {
     justify-content: center;
     padding:
-      calc(38px + env(safe-area-inset-top))
-      calc(22px + env(safe-area-inset-right))
-      calc(42px + env(safe-area-inset-bottom))
-      calc(22px + env(safe-area-inset-left));
+      var(--safe-top)
+      max(22px, var(--safe-right))
+      max(42px, var(--safe-bottom))
+      max(22px, var(--safe-left));
     background:
       repeating-linear-gradient(0deg, transparent 0 4px, rgb(233 119 55 / 0.025) 4px 8px),
       linear-gradient(90deg, rgb(13 9 14 / 0.94), rgb(13 9 14 / 0.68));
@@ -1411,15 +1411,15 @@ button,
   .clue-reader {
     place-items: center;
     padding:
-      calc(12px + env(safe-area-inset-top))
-      calc(10px + env(safe-area-inset-right))
-      calc(12px + env(safe-area-inset-bottom))
-      calc(10px + env(safe-area-inset-left));
+      var(--safe-top)
+      var(--safe-right)
+      var(--safe-bottom)
+      var(--safe-left);
   }
   .clue-paper {
     width: 100%;
-    max-height: calc(100vh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-    max-height: calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+    max-height: calc(100vh - var(--safe-top) - var(--safe-bottom));
+    max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom));
     padding: 28px 24px 26px;
   }
   .clue-kind { margin-bottom: 22px; }
@@ -1428,21 +1428,25 @@ button,
   .ending-overlay {
     justify-content: center;
     padding:
-      calc(40px + env(safe-area-inset-top))
-      calc(22px + env(safe-area-inset-right))
-      calc(42px + env(safe-area-inset-bottom))
-      calc(22px + env(safe-area-inset-left));
+      var(--safe-top)
+      max(22px, var(--safe-right))
+      max(42px, var(--safe-bottom))
+      max(22px, var(--safe-left));
   }
   .ending-overlay h2 { font-size: clamp(3rem, 15vw, 5rem); }
   .ending-copy { line-height: 1.72; }
   .ending-actions { width: 100%; }
   .ending-actions .primary-action,
   .ending-actions .secondary-action { flex: 1 1 140px; }
-  .world-map-overlay { padding: calc(8px + env(safe-area-inset-top)) calc(8px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left)); }
+  .world-map-overlay { padding: var(--safe-top) var(--safe-right) var(--safe-bottom) var(--safe-left); }
   .world-map-panel { width: 100%; padding: 18px 14px; }
   .world-map-grid { aspect-ratio: 1.25; }
   .marker-landmark { max-width: 42px; font-size: 5px; }
-  .npc-dialogue { justify-content: flex-end; padding-inline: calc(22px + env(safe-area-inset-left)); }
+  .npc-dialogue {
+    justify-content: flex-end;
+    padding-right: max(22px, var(--safe-right));
+    padding-left: max(22px, var(--safe-left));
+  }
 }
 
 @media (max-width: 640px) and (pointer: coarse) {
@@ -1464,14 +1468,14 @@ button,
   .intro-overlay,
   .ending-overlay {
     justify-content: flex-start;
-    padding-top: calc(20px + env(safe-area-inset-top));
-    padding-bottom: calc(20px + env(safe-area-inset-bottom));
+    padding-top: var(--safe-top);
+    padding-bottom: var(--safe-bottom);
   }
   .intro-overlay::before { margin-bottom: 10px; padding-block: 4px; }
   .intro-overlay h1 { font-size: clamp(2.8rem, 11vh, 4rem); }
   .intro-copy { max-width: 46rem; margin-top: 11px; font-size: 12px; line-height: 1.5; }
   .intro-overlay > .primary-action { min-height: 42px; margin-top: 15px; }
-  .clue-paper { max-height: calc(100dvh - 20px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); padding-block: 24px; }
+  .clue-paper { max-height: calc(100dvh - var(--safe-top) - var(--safe-bottom)); padding-block: 24px; }
   .ending-overlay h2 { font-size: clamp(2.8rem, 13vh, 4.2rem); }
   .ending-copy { margin-top: 12px; font-size: 12px; line-height: 1.5; }
   .ending-actions { margin-top: 16px; }
@@ -1542,22 +1546,31 @@ button,
   right: var(--safe-right);
 }
 
-.minecraft-hud,
-.touch-controls {
+.minecraft-hud {
   bottom: var(--safe-bottom);
 }
 
-.touch-jump {
-  right: var(--safe-right);
-  bottom: calc(var(--safe-bottom) + 121px);
+.touch-move-zone {
+  bottom: var(--safe-bottom);
+  left: var(--safe-left);
+}
+
+.touch-look-label {
+  right: calc(var(--safe-right) + 6px);
+  bottom: calc(var(--safe-bottom) + 125px);
 }
 
 .touch-interact {
-  right: var(--safe-right);
-  bottom: var(--safe-bottom);
+  right: calc(var(--safe-right) + 6px);
+  bottom: calc(var(--safe-bottom) + 4px);
+}
+
+.touch-jump {
+  right: calc(var(--safe-right) + 120px);
+  bottom: calc(var(--safe-bottom) + 4px);
 }
 
 .touch-use {
-  right: calc(var(--safe-right) + 114px);
-  bottom: var(--safe-bottom);
+  right: calc(var(--safe-right) + 6px);
+  bottom: calc(var(--safe-bottom) + 62px);
 }
